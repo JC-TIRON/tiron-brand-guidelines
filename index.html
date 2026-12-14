@@ -70,7 +70,7 @@ b,strong{font-weight:600}
 }
 </style>
 <aside class="side" id="side" aria-label="Chapters">
- <div class="side-top"><button class="lg" data-go="home" aria-label="Guidelines home" data-logo="white"></button><small>Brand guidelines · v1.0</small></div>
+ <div class="side-top"><button class="lg" data-go="home" aria-label="Guidelines home" data-logo="white"></button><small>Brand guidelines · v1.1</small></div>
  <nav class="nav" id="nav"></nav>
  <div class="side-foot"><button id="replay" style="background:none;border:0;padding:0;color:var(--or);font:600 12px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;cursor:pointer">Replay intro ↺</button></div>
 </aside>
@@ -759,9 +759,174 @@ input[type=range]{width:100%;accent-color:var(--or);height:44px}
  </div>
 </section>
 
+
+<!-- ============ STATIONERY ============ -->
+<style>
+.bc{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.bc-stage{position:relative;background:radial-gradient(90% 90% at 50% 110%,#2a0d04 0%,#000 70%);border:1px solid var(--line);padding:clamp(36px,5vw,72px) clamp(20px,3.5vw,48px);perspective:1400px;overflow:hidden}
+.bc-shadow{position:absolute;left:12%;right:12%;bottom:clamp(14px,2.4vw,30px);height:22px;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.95),rgba(0,0,0,0));filter:blur(8px);transform:translateX(var(--sh,0px));pointer-events:none}
+.tilt{position:relative;transform-style:preserve-3d;will-change:transform;touch-action:none;cursor:grab}
+.tilt:active{cursor:grabbing}
+.flip{position:relative;aspect-ratio:100/35;transform-style:preserve-3d;transition:transform .9s var(--ease)}
+.flip.back{transform:rotateY(180deg)}
+.cedge{position:absolute;inset:0;background:#FF5100;pointer-events:none}
+.cedge.d{background:#d94300}
+.cface{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;transform:translateZ(5.5px)}
+.cface img{display:block;width:100%;height:100%;user-select:none;-webkit-user-drag:none}
+.cface.b{transform:rotateY(180deg) translateZ(5.5px)}
+.cface .uv{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,0) 0%,rgba(255,255,255,0) 40%,rgba(255,255,255,.1) 45%,rgba(255,255,255,.7) 50%,rgba(255,255,255,.1) 55%,rgba(255,255,255,0) 60%,rgba(255,255,255,0) 100%),linear-gradient(rgba(255,255,255,.05),rgba(255,255,255,.05));background-size:300% 100%,100% 100%;background-repeat:no-repeat;background-position:var(--gp,50%) 0,0 0;-webkit-mask-size:100% 100%;mask-size:100% 100%;pointer-events:none}
+.cface.f .uv{background-image:linear-gradient(115deg,rgba(150,160,178,0) 0%,rgba(150,160,178,0) 41%,rgba(150,160,178,.28) 47%,rgba(255,255,255,0) 50%,rgba(150,160,178,.18) 53%,rgba(150,160,178,0) 59%,rgba(150,160,178,0) 100%)}
+.cface .emb{position:absolute;inset:0;background-size:100% 100%;pointer-events:none}
+.cface .glare{position:absolute;inset:0;background:radial-gradient(70% 120% at var(--lx,50%) var(--ly,30%),rgba(255,255,255,.12),rgba(255,255,255,0) 60%);pointer-events:none}
+.bc-ctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+@media(max-width:900px){.bc{grid-template-columns:minmax(0,1fr)}}
+.lh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.lh-page{position:relative;background:#fff;box-shadow:0 30px 60px -24px rgba(0,0,0,.9)}
+.lh-page img{display:block;width:100%;height:auto}
+.lh-page .hz{position:absolute;border:2px solid var(--or);background:rgba(255,81,0,.12);opacity:0;transition:opacity .25s}
+.lh-page .hz.on{opacity:1}
+.lh-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.lh-list li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;padding:16px 0;border-bottom:1px solid var(--line);cursor:default;transition:background .2s}
+.lh-list li:hover{background:var(--raised)}
+.lh-list b{font:700 22px/1 var(--head);color:var(--or);padding-left:6px}
+.lh-list h4{font-size:20px;margin-bottom:4px}
+.lh-list p{margin:0;font-size:16px}
+@media(max-width:900px){.lh{grid-template-columns:minmax(0,1fr)}}
+.mail{background:#fff;color:#222;max-width:640px;border:1px solid var(--line);font:15px/1.6 Arial,Helvetica,sans-serif}
+.mail .mh{background:#f3f3f3;border-bottom:1px solid #e1e1e1;padding:12px 18px;font-size:13px;color:#555;display:grid;gap:2px}
+.mail .mb{padding:22px 18px 26px}
+.mail .mb p{color:#222;margin:0 0 12px;max-width:none}
+.mail img{display:block;width:450px;max-width:100%;height:auto;margin-top:14px}
+.sig{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:900px){.sig{grid-template-columns:minmax(0,1fr)}}
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
+.team button{display:block;padding:0;border:0;background:var(--raised);text-align:left;position:relative;overflow:hidden}
+.team img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform .6s var(--ease)}
+.team button:hover img{transform:scale(1.05)}
+.team .nm{padding:12px 14px;border-top:1px solid var(--line)}
+.team .nm b{display:block;font:700 20px/1 var(--head);text-transform:uppercase}
+.team .nm span{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+.team .dlb{position:absolute;top:10px;right:10px;width:36px;height:36px;display:grid;place-items:center;background:var(--or);color:#fff;font-size:18px;transform:translateY(-140%);transition:transform .3s var(--ease)}
+.team button:hover .dlb,.team button:focus-visible .dlb{transform:none}
+</style>
+<section class="chap" id="c-stationery" data-ch="stationery">
+ <header class="chead"><span class="num">07</span><div class="ey">Chapter 07</div><h1>Stationery</h1><p>Business cards, letterhead, email signatures and portraits: the pieces that carry TIRON into every meeting and inbox. Use the templates below rather than rebuilding them.</p></header>
+ <div class="band" data-sub="The kit">
+  <div class="sh rv"><div class="ey">The kit</div><h2>Four pieces, one system</h2></div>
+  <div class="grid4 rv">
+   <div class="card"><i class="ri-bank-card-line acc" style="font-size:26px"></i><h3 style="margin-top:14px">Business card</h3><p>100 × 35 mm, printed both sides with spot UV.</p></div>
+   <div class="card"><i class="ri-file-text-line acc" style="font-size:26px"></i><h3 style="margin-top:14px">Letterhead</h3><p>A4 Word template, with or without a date line.</p></div>
+   <div class="card"><i class="ri-mail-line acc" style="font-size:26px"></i><h3 style="margin-top:14px">Email signature</h3><p>Animated 450 × 125 px GIF with your portrait.</p></div>
+   <div class="card"><i class="ri-user-smile-line acc" style="font-size:26px"></i><h3 style="margin-top:14px">Email portrait</h3><p>Your official astronaut portrait from the team shoot.</p></div>
+  </div>
+ </div>
+ <div class="band" data-sub="Business card">
+  <div class="sh rv"><div class="ey">Business card</div><h2>Small card, sharp cut</h2><p>The front is the logo, edge to edge. The back carries your details beside the orange cut, with the boxed logo turned on its side. Tilt it to see where the spot UV catches the light, and flip it for the front.</p></div>
+  <div class="bc rv">
+   <div>
+    <div class="bc-stage" id="bcStage"><div class="bc-shadow" aria-hidden="true"></div><div class="tilt" id="tilt"><div class="flip back" id="flip"><i class="cedge d" style="transform:translateZ(-5px)"></i><i class="cedge" style="transform:translateZ(-4px)"></i><i class="cedge" style="transform:translateZ(-3px)"></i><i class="cedge" style="transform:translateZ(-2px)"></i><i class="cedge" style="transform:translateZ(-1px)"></i><i class="cedge" style="transform:translateZ(0px)"></i><i class="cedge" style="transform:translateZ(1px)"></i><i class="cedge" style="transform:translateZ(2px)"></i><i class="cedge" style="transform:translateZ(3px)"></i><i class="cedge" style="transform:translateZ(4px)"></i><i class="cedge d" style="transform:translateZ(5px)"></i>
+     <div class="cface f"><img src="assets/stat/card-front.png" alt="Business card front: the TIRON logo filling the card"><span class="uv" style="-webkit-mask-image:url(assets/stat/uv-front.png);mask-image:url(assets/stat/uv-front.png)"></span><span class="emb" style="background-image:url(assets/stat/uv-front-lo.png);opacity:.6"></span><span class="emb" style="background-image:url(assets/stat/uv-front-hi.png);opacity:var(--eh,.6)"></span><span class="glare"></span></div>
+     <div class="cface b"><img src="assets/stat/card-back.png" alt="Business card back: BEYOND IMAGINATION on the orange cut, name, title, contact details, QR code and the logo turned on its side"><span class="uv" style="-webkit-mask-image:url(assets/stat/uv-back.png);mask-image:url(assets/stat/uv-back.png)"></span><span class="emb" style="background-image:url(assets/stat/uv-lo.png);opacity:.35"></span><span class="emb" style="background-image:url(assets/stat/uv-hi.png);opacity:var(--eh,.6)"></span><span class="glare"></span></div>
+    </div></div></div>
+    <div class="bc-ctl"><button class="btn" id="bcFlip"><i class="ri-arrow-left-right-line"></i> Flip card</button></div>
+    <p class="note">Move your cursor over the card, or drag it on touch screens, to catch the spot UV. Sample shown: Robin's 2026 card.</p>
+   </div>
+   <div>
+    <div class="spec">
+     <div>Trim size<b>100 × 35 mm</b></div>
+     <div>Bleed<b>3 mm</b></div>
+     <div>Print<b>Both sides</b></div>
+     <div>Finish<b>Spot UV</b></div>
+          <div>Spot UV, front<b>TIRON letters</b></div>
+     <div>Spot UV, back<b>BEYOND IMAGINATION + logo</b></div>
+    </div>
+    <p style="margin-top:20px;font-size:16px">Spot UV covers only the white TIRON letters on the front, and the BEYOND IMAGINATION text and rectangular logo on the back. Everything else stays matte.</p>
+    <div class="copyrow"><button class="chip dl" data-dl="assets/stat/dl/TIRON-Business-Card-2026-Sample.pdf"><i class="ri-download-2-line"></i>Card artwork (PDF)</button></div>
+   </div>
+  </div>
+ </div>
+ <div class="band" data-sub="Letterhead">
+  <div class="sh rv"><div class="ey">Letterhead</div><h2>A4, ready in Word</h2><p>The letterhead artwork sits behind the page, so you only ever type in the body column. Hover a part to see where it sits.</p></div>
+  <div class="lh rv">
+   <div class="lh-page" id="lhPage"><img src="assets/stat/letterhead-sample.jpg" alt="Sample TIRON letterhead on A4">
+    <span class="hz" data-h="1" style="left:3%;top:2.3%;width:21%;height:5.8%"></span>
+    <span class="hz" data-h="2" style="left:72%;top:2.3%;width:25%;height:5.8%"></span>
+    <span class="hz" data-h="3" style="left:3%;top:22%;width:21%;height:25.5%"></span>
+    <span class="hz" data-h="4" style="left:28%;top:15%;width:69%;height:43%"></span>
+    <span class="hz" data-h="5" style="left:2%;top:94%;width:96%;height:5%"></span>
+   </div>
+   <div>
+    <ol class="lh-list">
+     <li data-h="1"><b>1</b><div><h4>Logo</h4><p>White box logo, top-left. Part of the background artwork: don't move or resize it.</p></div></li>
+     <li data-h="2"><b>2</b><div><h4>Tagline</h4><p>BEYOND IMAGINATION in Pill Gothic 300mg Bold, with IMAGINATION in orange.</p></div></li>
+     <li data-h="3"><b>3</b><div><h4>Address column</h4><p>Office address and registered company address, with the website and email in orange.</p></div></li>
+     <li data-h="4"><b>4</b><div><h4>Body</h4><p>Type here only. The templates use Open Sans at 9 pt. The dated version adds a date line above the body.</p></div></li>
+     <li data-h="5"><b>5</b><div><h4>Footer band</h4><p>Black band with the bank details and the orange cut in the bottom-right corner.</p></div></li>
+    </ol>
+    <div class="spec" style="margin-top:24px">
+     <div>Page<b>A4, 210 × 297 mm</b></div>
+     <div>Body margins<b>T 46 · L 60 · R 10 · B 42 mm</b></div>
+     <div>Templates<b>With date · Without date</b></div>
+    </div>
+    <div class="copyrow"><button class="chip dl" data-dl="TIRON-Letterhead-Templates.zip"><i class="ri-download-2-line"></i>Word templates (.dotx, ZIP)</button><button class="chip dl" data-dl="assets/stat/dl/TIRON-Letterhead-2026-Sample.pdf"><i class="ri-download-2-line"></i>Sample letter (PDF)</button></div>
+   </div>
+  </div>
+ </div>
+ <div class="band" data-sub="Email signature">
+  <div class="sh rv"><div class="ey">Email signature</div><h2>Every email, beyond imagination</h2><p>Each team member has an animated signature: their portrait, then the cut, with BEYOND IMAGINATION turning into the TIRON logo.</p></div>
+  <div class="sig rv">
+   <div class="mail" aria-label="Example email with the signature">
+    <div class="mh"><span><b>From:</b> Sarah · TIRON</span><span><b>Subject:</b> Next steps on your launch</span></div>
+    <div class="mb"><p>Hi Dana,</p><p>Thanks for today. I'll send the revised timeline by Thursday.</p><p>Best regards,<br>Sarah<br>Head of Operations</p><img src="assets/stat/email-signature-sample.gif" alt="Animated email signature: portrait, orange cut and BEYOND IMAGINATION turning into the TIRON logo"></div>
+   </div>
+   <div>
+    <div class="spec">
+     <div>Size<b>450 × 125 px</b></div>
+     <div>Format<b>Animated GIF</b></div>
+     <div>Loop<b>2.7 s, 91 frames</b></div>
+     <div>Portrait<b>Head and shoulders, light grey ground</b></div>
+    </div>
+    <div class="dd" style="margin-top:24px;grid-template-columns:minmax(0,1fr)">
+     <div class="do"><h4><i class="ri-check-line"></i>Do</h4><ul><li>Place it under your name and title, at 450 px wide.</li><li>Ask the design team for yours. Each one is made with your portrait.</li></ul></div>
+     <div class="dont"><h4><i class="ri-close-line"></i>Don't</h4><ul><li>Resize, crop or recolour the GIF.</li><li>Add quotes, banners or extra logos below it.</li></ul></div>
+    </div>
+    <div class="copyrow"><button class="chip dl" data-dl="assets/stat/email-signature-sample.gif" data-name="TIRON-Email-Signature-Sample.gif"><i class="ri-download-2-line"></i>Sample signature (GIF)</button></div>
+   </div>
+  </div>
+ </div>
+ <div class="band" data-sub="Email portraits">
+  <div class="sh rv" style="grid-template-columns:minmax(0,1fr) auto;align-items:end"><div><div class="ey">Email portraits</div><h2>The crew</h2><p>Use your official portrait from the team shoot: orange flight suit, dark grey studio backdrop, helmet in hand. Click a portrait to download it.</p></div><button class="btn ghost dl" data-dl="TIRON-Team-Portraits.zip" style="align-self:end"><i class="ri-download-2-line"></i> All portraits (ZIP)</button></div>
+  <div class="team rv">
+   <button data-dl="assets/stat/portraits/tolga.jpg" data-name="TIRON-Portrait-Tolga.jpg" aria-label="Download Tolga's portrait"><img src="assets/stat/portraits/tolga.jpg" alt="Tolga, CCO" loading="lazy"><span class="dlb"><i class="ri-download-2-line"></i></span><div class="nm"><b>Tolga</b><span>CCO</span></div></button>
+   <button data-dl="assets/stat/portraits/robin.jpg" data-name="TIRON-Portrait-Robin.jpg" aria-label="Download Robin's portrait"><img src="assets/stat/portraits/robin.jpg" alt="Robin, CTO" loading="lazy"><span class="dlb"><i class="ri-download-2-line"></i></span><div class="nm"><b>Robin</b><span>CTO</span></div></button>
+   <button data-dl="assets/stat/portraits/sarah.jpg" data-name="TIRON-Portrait-Sarah.jpg" aria-label="Download Sarah's portrait"><img src="assets/stat/portraits/sarah.jpg" alt="Sarah, Head of Operations" loading="lazy"><span class="dlb"><i class="ri-download-2-line"></i></span><div class="nm"><b>Sarah</b><span>Head of Operations</span></div></button>
+   <button data-dl="assets/stat/portraits/rushdi.jpg" data-name="TIRON-Portrait-Rushdi.jpg" aria-label="Download Rushdi's portrait"><img src="assets/stat/portraits/rushdi.jpg" alt="Rushdi, Project Manager" loading="lazy"><span class="dlb"><i class="ri-download-2-line"></i></span><div class="nm"><b>Rushdi</b><span>Project Manager</span></div></button>
+   <button data-dl="assets/stat/portraits/ankita.jpg" data-name="TIRON-Portrait-Ankita.jpg" aria-label="Download Ankita's portrait"><img src="assets/stat/portraits/ankita.jpg" alt="Ankita, Integrated Account Manager" loading="lazy"><span class="dlb"><i class="ri-download-2-line"></i></span><div class="nm"><b>Ankita</b><span>Integrated Account Manager</span></div></button>
+   <button data-dl="assets/stat/portraits/jasper.jpg" data-name="TIRON-Portrait-Jasper.jpg" aria-label="Download Jasper's portrait"><img src="assets/stat/portraits/jasper.jpg" alt="Jasper, Head of Design" loading="lazy"><span class="dlb"><i class="ri-download-2-line"></i></span><div class="nm"><b>Jasper</b><span>Head of Design</span></div></button>
+   <button data-dl="assets/stat/portraits/ishara.jpg" data-name="TIRON-Portrait-Ishara.jpg" aria-label="Download Ishara's portrait"><img src="assets/stat/portraits/ishara.jpg" alt="Ishara, SEO Specialist & Strategic Partnership" loading="lazy"><span class="dlb"><i class="ri-download-2-line"></i></span><div class="nm"><b>Ishara</b><span>SEO Specialist &amp; Strategic Partnership</span></div></button>
+   <button data-dl="assets/stat/portraits/marcella.jpg" data-name="TIRON-Portrait-Marcella.jpg" aria-label="Download Marcella's portrait"><img src="assets/stat/portraits/marcella.jpg" alt="Marcella, Graphic Designer / 3D Artist" loading="lazy"><span class="dlb"><i class="ri-download-2-line"></i></span><div class="nm"><b>Marcella</b><span>Graphic Designer / 3D Artist</span></div></button>
+   <button data-dl="assets/stat/portraits/james.jpg" data-name="TIRON-Portrait-James.jpg" aria-label="Download James's portrait"><img src="assets/stat/portraits/james.jpg" alt="James, Graphic Designer / Video Editor" loading="lazy"><span class="dlb"><i class="ri-download-2-line"></i></span><div class="nm"><b>James</b><span>Graphic Designer / Video Editor</span></div></button>
+   <button data-dl="assets/stat/portraits/rainey.jpg" data-name="TIRON-Portrait-Rainey.jpg" aria-label="Download Rainey's portrait"><img src="assets/stat/portraits/rainey.jpg" alt="Rainey, Graphic Designer / 3D Artist" loading="lazy"><span class="dlb"><i class="ri-download-2-line"></i></span><div class="nm"><b>Rainey</b><span>Graphic Designer / 3D Artist</span></div></button>
+   <button data-dl="assets/stat/portraits/mohammad.jpg" data-name="TIRON-Portrait-Mohammad.jpg" aria-label="Download Mohammad's portrait"><img src="assets/stat/portraits/mohammad.jpg" alt="Mohammad, .NET Web Developer" loading="lazy"><span class="dlb"><i class="ri-download-2-line"></i></span><div class="nm"><b>Mohammad</b><span>.NET Web Developer</span></div></button>
+   <button data-dl="assets/stat/portraits/hashan.jpg" data-name="TIRON-Portrait-Hashan.jpg" aria-label="Download Hashan's portrait"><img src="assets/stat/portraits/hashan.jpg" alt="Hashan, Development Lead" loading="lazy"><span class="dlb"><i class="ri-download-2-line"></i></span><div class="nm"><b>Hashan</b><span>Development Lead</span></div></button>
+   <button data-dl="assets/stat/portraits/jane.jpg" data-name="TIRON-Portrait-Jane.jpg" aria-label="Download Jane's portrait"><img src="assets/stat/portraits/jane.jpg" alt="Jane, Web & E-Commerce Developer" loading="lazy"><span class="dlb"><i class="ri-download-2-line"></i></span><div class="nm"><b>Jane</b><span>Web &amp; E-Commerce Developer</span></div></button>
+   <button data-dl="assets/stat/portraits/gayle.jpg" data-name="TIRON-Portrait-Gayle.jpg" aria-label="Download Gayle's portrait"><img src="assets/stat/portraits/gayle.jpg" alt="Gayle, Web & E-Commerce Developer" loading="lazy"><span class="dlb"><i class="ri-download-2-line"></i></span><div class="nm"><b>Gayle</b><span>Web &amp; E-Commerce Developer</span></div></button>
+   <button data-dl="assets/stat/portraits/sachith.jpg" data-name="TIRON-Portrait-Sachith.jpg" aria-label="Download Sachith's portrait"><img src="assets/stat/portraits/sachith.jpg" alt="Sachith, Webflow Developer" loading="lazy"><span class="dlb"><i class="ri-download-2-line"></i></span><div class="nm"><b>Sachith</b><span>Webflow Developer</span></div></button>
+  </div>
+  <p class="note">Portraits here are 480 × 640 px web copies. Ask the design team for the full-resolution files for print.</p>
+ </div>
+ <div class="band" data-sub="Rules">
+  <div class="sh rv"><div class="ey">Rules</div><h2>Dos and don'ts</h2></div>
+  <div class="dd rv">
+   <div class="do"><h4><i class="ri-check-line"></i>Do</h4><ul><li>Start every letter from the Word template.</li><li>Print cards at 100 × 35 mm with 3 mm bleed and the spot UV layer.</li><li>Keep contact details current: tiron.agency for web and email.</li><li>Use the same portrait across your signature and profiles.</li></ul></div>
+   <div class="dont"><h4><i class="ri-close-line"></i>Don't</h4><ul><li>Move, resize or recolour the letterhead artwork.</li><li>Rebuild the card in another layout or typeface.</li><li>Use casual photos, selfies or other backgrounds as your portrait.</li><li>Add extra lines, quotes or icons to the signature.</li></ul></div>
+  </div>
+ </div>
+</section>
+
 <nav class="pn" id="pn" aria-label="Chapter navigation"></nav>
 <footer style="padding:clamp(40px,5vw,64px) clamp(20px,5vw,80px);background:radial-gradient(90% 140% at 50% 170%,#ff5100 0%,#c2370a 22%,#571a06 45%,#000 72%);display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:flex-end">
- <div><span data-logo="white" style="display:block;width:140px"></span><p style="margin:18px 0 0;color:var(--ink);font-size:14px">Brand guidelines v1.0 · December 2026</p></div>
+ <div><span data-logo="white" style="display:block;width:140px"></span><p style="margin:18px 0 0;color:var(--ink);font-size:14px">Brand guidelines v1.1 · December 2026</p></div>
  <div style="font-size:14px;color:var(--ink);text-align:right">Questions about the brand?<br><a href="https://www.tiron.agency" target="_blank" rel="noopener" style="color:var(--ink)">tiron.agency</a> · work@tiron.agency</div>
 </footer>
 </main>
@@ -787,8 +952,9 @@ const CH = [
  {id:'type', n:'02', t:'Typography', d:'Pill Gothic 300mg and 600mg', i:'ri-text'},
  {id:'icons', n:'03', t:'Iconography', d:'Remix Icon, line style', i:'ri-apps-2-line'},
  {id:'color', n:'04', t:'Colour', d:'Black, white and TIRON Orange', i:'ri-palette-line'},
- {id:'imagery', n:'05', t:'Imagery', d:'Light, treatments, composition', i:'ri-image-line'},
- {id:'voice', n:'06', t:'Voice & tone', d:'How we write and sound', i:'ri-chat-quote-line'}
+ {id:'imagery', n:'05', t:'Imagery', d:'Light, principles, samples', i:'ri-image-line'},
+ {id:'voice', n:'06', t:'Voice & tone', d:'How we write and sound', i:'ri-chat-quote-line'},
+ {id:'stationery', n:'07', t:'Stationery', d:'Cards, letterhead, signatures, portraits', i:'ri-mail-send-line'}
 ];
 CH.forEach(c => c.subs = $$('#c-' + c.id + ' [data-sub]').map(e => e.dataset.sub));
 $('#nav').innerHTML = CH.map(c => `<div class="ch" data-c="${c.id}"><button data-go="${c.id}"><span>${c.n}</span>${c.t}</button><div class="subs"><div><div>${c.subs.map((s, k) => `<button data-go="${c.id}" data-s="${k}">${s}</button>`).join('')}</div></div></div></div>`).join('');
@@ -860,11 +1026,11 @@ const VAR = [
 $('#variants').innerHTML = VAR.map((v, i) => `<div class="tile"><div class="stage" style="background:${v.bg}"><span data-logo="${v.k}" style="width:100%"></span></div><div class="cap"><h4>${v.t}</h4><p>${v.d}</p><div class="copyrow"><button class="chip dl" data-dl="assets/dl/${v.f}.svg"><i class="ri-download-2-line"></i>SVG</button><button class="chip dl" data-dl="assets/dl/${v.f}.png"><i class="ri-download-2-line"></i>PNG</button><button class="chip" data-svg="${i}"><i class="ri-code-s-slash-line"></i>Copy SVG</button></div></div></div>`).join('');
 $('#variants').addEventListener('click', e => { const b = e.target.closest('[data-svg]'); if (b) copy(logo(VAR[+b.dataset.svg].k), 'SVG code'); });
 /* --- downloads (logo files and font packages) through the page's downloads capability --- */
-const PKG = {"TIRON-Logos.zip": [["SVG/TIRON-Logo-White-Box.svg", "assets/dl/TIRON-Logo-White-Box.svg"], ["SVG/TIRON-Logo-Black-Box.svg", "assets/dl/TIRON-Logo-Black-Box.svg"], ["SVG/TIRON-Logo-Mono-White.svg", "assets/dl/TIRON-Logo-Mono-White.svg"], ["SVG/TIRON-Logo-Mono-Black.svg", "assets/dl/TIRON-Logo-Mono-Black.svg"], ["PNG/TIRON-Logo-White-Box.png", "assets/dl/TIRON-Logo-White-Box.png"], ["PNG/TIRON-Logo-Black-Box.png", "assets/dl/TIRON-Logo-Black-Box.png"], ["PNG/TIRON-Logo-Mono-White.png", "assets/dl/TIRON-Logo-Mono-White.png"], ["PNG/TIRON-Logo-Mono-Black.png", "assets/dl/TIRON-Logo-Mono-Black.png"]], "Pill-Gothic-300mg.zip": [["PillGothic300mg-Bold.ttf", "assets/dl/300mg/PillGothic300mg-Bold.ttf"], ["PillGothic300mg-Regular.ttf", "assets/dl/300mg/PillGothic300mg-Regular.ttf"], ["pillgothic300mg-light.ttf", "assets/dl/300mg/pillgothic300mg-light.ttf"], ["pillgothic300mg-lightobq.ttf", "assets/dl/300mg/pillgothic300mg-lightobq.ttf"], ["pillgothic300mg-oblique.ttf", "assets/dl/300mg/pillgothic300mg-oblique.ttf"], ["pillgothic300mg-semibd.ttf", "assets/dl/300mg/pillgothic300mg-semibd.ttf"], ["pillgothic300mg-semibdobq.ttf", "assets/dl/300mg/pillgothic300mg-semibdobq.ttf"], ["pillgothic300mg-thin.ttf", "assets/dl/300mg/pillgothic300mg-thin.ttf"], ["pillgothic300mg-thinobq.ttf", "assets/dl/300mg/pillgothic300mg-thinobq.ttf"]], "Pill-Gothic-600mg.zip": [["Pill-Gothic-600mg-Bold.ttf", "assets/dl/600mg/Pill-Gothic-600mg-Bold.ttf"], ["Pill-Gothic-600mg-Light.ttf", "assets/dl/600mg/Pill-Gothic-600mg-Light.ttf"], ["Pill-Gothic-600mg-Semibd.ttf", "assets/dl/600mg/Pill-Gothic-600mg-Semibd.ttf"], ["Pill-Gothic-600mg-Thin.ttf", "assets/dl/600mg/Pill-Gothic-600mg-Thin.ttf"]]};
+const PKG = Object.assign({"TIRON-Letterhead-Templates.zip": [["TIRON-Letterhead-2026-Template.dotx", "assets/stat/dl/TIRON-Letterhead-2026-Template.dotx.b64.txt"], ["TIRON-Letterhead-2026-Template-with-Date.dotx", "assets/stat/dl/TIRON-Letterhead-2026-Template-with-Date.dotx.b64.txt"]], "TIRON-Team-Portraits.zip": [["TIRON-Portrait-Tolga.jpg", "assets/stat/portraits/tolga.jpg"], ["TIRON-Portrait-Robin.jpg", "assets/stat/portraits/robin.jpg"], ["TIRON-Portrait-Sarah.jpg", "assets/stat/portraits/sarah.jpg"], ["TIRON-Portrait-Rushdi.jpg", "assets/stat/portraits/rushdi.jpg"], ["TIRON-Portrait-Ankita.jpg", "assets/stat/portraits/ankita.jpg"], ["TIRON-Portrait-Jasper.jpg", "assets/stat/portraits/jasper.jpg"], ["TIRON-Portrait-Ishara.jpg", "assets/stat/portraits/ishara.jpg"], ["TIRON-Portrait-Marcella.jpg", "assets/stat/portraits/marcella.jpg"], ["TIRON-Portrait-James.jpg", "assets/stat/portraits/james.jpg"], ["TIRON-Portrait-Rainey.jpg", "assets/stat/portraits/rainey.jpg"], ["TIRON-Portrait-Mohammad.jpg", "assets/stat/portraits/mohammad.jpg"], ["TIRON-Portrait-Hashan.jpg", "assets/stat/portraits/hashan.jpg"], ["TIRON-Portrait-Jane.jpg", "assets/stat/portraits/jane.jpg"], ["TIRON-Portrait-Gayle.jpg", "assets/stat/portraits/gayle.jpg"], ["TIRON-Portrait-Sachith.jpg", "assets/stat/portraits/sachith.jpg"]]}, {"TIRON-Logos.zip": [["SVG/TIRON-Logo-White-Box.svg", "assets/dl/TIRON-Logo-White-Box.svg"], ["SVG/TIRON-Logo-Black-Box.svg", "assets/dl/TIRON-Logo-Black-Box.svg"], ["SVG/TIRON-Logo-Mono-White.svg", "assets/dl/TIRON-Logo-Mono-White.svg"], ["SVG/TIRON-Logo-Mono-Black.svg", "assets/dl/TIRON-Logo-Mono-Black.svg"], ["PNG/TIRON-Logo-White-Box.png", "assets/dl/TIRON-Logo-White-Box.png"], ["PNG/TIRON-Logo-Black-Box.png", "assets/dl/TIRON-Logo-Black-Box.png"], ["PNG/TIRON-Logo-Mono-White.png", "assets/dl/TIRON-Logo-Mono-White.png"], ["PNG/TIRON-Logo-Mono-Black.png", "assets/dl/TIRON-Logo-Mono-Black.png"]], "Pill-Gothic-300mg.zip": [["PillGothic300mg-Bold.ttf", "assets/dl/300mg/PillGothic300mg-Bold.ttf"], ["PillGothic300mg-Regular.ttf", "assets/dl/300mg/PillGothic300mg-Regular.ttf"], ["pillgothic300mg-light.ttf", "assets/dl/300mg/pillgothic300mg-light.ttf"], ["pillgothic300mg-lightobq.ttf", "assets/dl/300mg/pillgothic300mg-lightobq.ttf"], ["pillgothic300mg-oblique.ttf", "assets/dl/300mg/pillgothic300mg-oblique.ttf"], ["pillgothic300mg-semibd.ttf", "assets/dl/300mg/pillgothic300mg-semibd.ttf"], ["pillgothic300mg-semibdobq.ttf", "assets/dl/300mg/pillgothic300mg-semibdobq.ttf"], ["pillgothic300mg-thin.ttf", "assets/dl/300mg/pillgothic300mg-thin.ttf"], ["pillgothic300mg-thinobq.ttf", "assets/dl/300mg/pillgothic300mg-thinobq.ttf"]], "Pill-Gothic-600mg.zip": [["Pill-Gothic-600mg-Bold.ttf", "assets/dl/600mg/Pill-Gothic-600mg-Bold.ttf"], ["Pill-Gothic-600mg-Light.ttf", "assets/dl/600mg/Pill-Gothic-600mg-Light.ttf"], ["Pill-Gothic-600mg-Semibd.ttf", "assets/dl/600mg/Pill-Gothic-600mg-Semibd.ttf"], ["Pill-Gothic-600mg-Thin.ttf", "assets/dl/600mg/Pill-Gothic-600mg-Thin.ttf"]]});
 document.addEventListener('click', async e => {
  const b = e.target.closest('[data-dl]'); if (!b) return;
  e.preventDefault();
- const path = b.dataset.dl, name = path.split('/').pop();
+ const path = b.dataset.dl, name = b.dataset.name || path.split('/').pop();
  try {
   const dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null;
   if (!dl) { toast('Downloads aren’t available in this view. Open the guide on claude.ai.'); return; }
@@ -873,7 +1039,7 @@ document.addEventListener('click', async e => {
   if (PKG[path]) { // build the ZIP in the browser from the published files
    if (!window.JSZip) throw {code: 'nozip'};
    const z = new JSZip();
-   await Promise.all(PKG[path].map(async ([inZip, src]) => { const r = await fetch(src); if (!r.ok) throw {code: 'missing'}; z.file(inZip, await r.blob()); }));
+   await Promise.all(PKG[path].map(async ([inZip, src]) => { const r = await fetch(src); if (!r.ok) throw {code: 'missing'}; z.file(inZip, src.endsWith('.b64.txt') ? (await r.text()).trim() : await r.blob(), src.endsWith('.b64.txt') ? {base64: true} : undefined); }));
    data = await z.generateAsync({type: 'blob'});
   } else { const res = await fetch(path); if (!res.ok) throw {code: 'missing'}; data = await res.blob(); }
   await dl.save({filename: name, data});
@@ -989,6 +1155,37 @@ chan();
 /* font availability note */
 
 
+/* --- stationery --- */
+$('#bcFlip').onclick = () => $('#flip').classList.toggle('back');
+(() => {
+  const st = $('#bcStage'), tl = $('#tilt'), sh = $('.bc-shadow', st) || st.querySelector('.bc-shadow');
+  const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let tx = 0, ty = 0, cx = 0, cy = 0, live = false, drag = null, t0 = performance.now(), vis = true;
+  const set = (e) => { const r = tl.getBoundingClientRect(); const px = Math.min(1.2, Math.max(-.2, (e.clientX - r.left) / r.width)), py = Math.min(1.4, Math.max(-.4, (e.clientY - r.top) / r.height)); ty = (px - .5) * 32; tx = -(py - .5) * 22; };
+  st.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || drag !== null) { live = true; set(e); } });
+  st.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') live = false; });
+  tl.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') { drag = e.pointerId; live = true; tl.setPointerCapture(e.pointerId); set(e); } });
+  const end = e => { if (e.pointerId === drag) { drag = null; live = false; } };
+  tl.addEventListener('pointerup', end); tl.addEventListener('pointercancel', end);
+  new IntersectionObserver(es => es.forEach(x => vis = x.isIntersecting)).observe(st);
+  const loop = now => {
+    if (vis) {
+      if (!live && !rm) { const t = (now - t0) / 1000; ty = Math.sin(t * .55) * 14; tx = Math.sin(t * .8 + 1) * 5; }
+      if (!live && rm) { ty = -8; tx = 4; }
+      cx += (tx - cx) * .1; cy += (ty - cy) * .1;
+      tl.style.transform = `rotateX(${cx.toFixed(2)}deg) rotateY(${cy.toFixed(2)}deg)`;
+      const n = (cy + 16) / 32;                       // 0..1 across the tilt range
+      st.style.setProperty('--gp', (85 - n * 70).toFixed(1) + '%');
+      st.style.setProperty('--eh', (.85 - n * .55).toFixed(2));
+      st.style.setProperty('--lx', (100 - n * 100).toFixed(1) + '%');
+      st.style.setProperty('--ly', (50 + cx * 3).toFixed(1) + '%');
+      if (sh) sh.style.setProperty('--sh', (-cy * 1.5).toFixed(1) + 'px');
+    }
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+})();
+$$('.lh-list li').forEach(li => { const z = $(`#lhPage .hz[data-h="${li.dataset.h}"]`); li.addEventListener('mouseenter', () => z.classList.add('on')); li.addEventListener('mouseleave', () => z.classList.remove('on')); });
 paintLogos(); ms(); tset(); wrapTx();
 
 /* --- intro: the Cut appears over a rising glow, then docks top-right while the page builds in --- */
